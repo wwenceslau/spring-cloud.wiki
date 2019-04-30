@@ -2,19 +2,22 @@ Projeto que demonstra como construir nas nuvens um conjunto de aplicações base
 
 ![Arquitetura do Projeto](https://github.com/wwenceslau/spring-cloud/blob/master/Spring%20Cloud.png)
 
-**Spring Cloud Config**
+# Spring Cloud Config
 
 O Spring Cloud Config fornece suporte do lado do servidor e do lado do cliente para configuração externalizada em um sistema distribuído. Com o Config Server, você tem um local central para gerenciar propriedades externas para aplicativos em todos os ambientes.
 
-**Spring Cloud Discovery**
+
+
+# Spring Cloud Discovery
 
 O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura baseada em micros serviço. Tentar configurar manualmente cada cliente ou alguma forma de convenção pode ser difícil de fazer e pode ser frágil. Eureka é o Netflix Service Discovery Server. O servidor pode ser configurado e implementado para estar altamente disponível, com cada servidor replicando o estado sobre os serviços registrados para os outros.
 
-# by Pivotal Software
+**by Pivotal Software**
 
 ![Eureka Server](https://github.com/wwenceslau/spring-cloud/blob/master/eureka.png)
 
 
-**Spring Cloud Security**
+
+# Spring Cloud Security
 
 O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos e serviços seguros com o mínimo de problemas. Um modelo declarativo que pode ser fortemente configurado externamente (ou centralmente) presta-se à implementação de grandes sistemas de componentes remotos cooperativos, geralmente com um serviço central de gerenciamento de identidades. 
