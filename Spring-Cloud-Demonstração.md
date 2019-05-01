@@ -17,14 +17,14 @@ Finalizando o processo de criação, temos a estrutura do projeto criada pelo Sp
 ![Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-structure.png)
 
 Como na criação do projeto definimos o **`Maven`** como o tipo do projeto, é criado o arquivo **POM** que possui as informações básicas, bem como as diretivas de como o artefato final deste projeto deve ser construído.
-Abordaremos apenas configurações específicas do projeto. 
-Para maiores informações sobre o maven e o pom, consulte a documentação oficial [aqui](http://maven.apache.org/guides/).
+
+Abordaremos apenas configurações específicas do projeto. Para maiores informações sobre o maven e o pom, consulte a documentação oficial [aqui](http://maven.apache.org/guides/).
 
 ![Config Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-pom.png)
 
-Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que se atenha apenas com a implementação do produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa ou em casos mais simples usando o application.yml.
+Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que se atenha apenas com a implementação do produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa ou em casos mais simples usando o `application.yml`.
 
-Na declaração de dependências temos:
+Na declaração de dependências, temos:
 * **spring-boot-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
 * **spring-cloud-config-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de Configuração sem muito esforço adicional, apenas algumas configurações no `application.yml`.
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
