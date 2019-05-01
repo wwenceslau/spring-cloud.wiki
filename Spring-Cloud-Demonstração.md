@@ -22,7 +22,7 @@ Para maiores informações sobre o maven e o pom, consulte a documentação ofic
 
 ![Config Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-pom.png)
 
-Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que você se preocupe apenas com a implementação de seu produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa ou em casos mais simples usando o application.yml.
+Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que se atenha apenas com a implementação do produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa ou em casos mais simples usando o application.yml.
 
 Na declaração de dependências temos:
 * **spring-boot-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
