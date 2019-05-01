@@ -25,5 +25,5 @@ O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos
 
 # Spring Cloud Routing and Filtering
 
-A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento de um caso de uso comum em que um aplicativo de UI deseja fazer chamadas de proxy para um ou mais serviços de backend. Esse recurso é útil para uma interface de usuário para proxy para os serviços de backend que requer, evitando a necessidade de gerenciar as preocupações de CORS e autenticação de forma independente para todos os backends..
+A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento de um caso de uso comum em que um aplicativo de UI deseja fazer chamadas de proxy para um ou mais serviços de backend. Esse recurso é útil para uma interface de usuário fazer proxy para os serviços de backend, evitando a necessidade de gerenciar as preocupações de CORS e autenticação de forma independente para todos os backends.
 **by Pivotal Software**
