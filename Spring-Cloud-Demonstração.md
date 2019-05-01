@@ -7,6 +7,7 @@ Projeto que demonstra como construir nas nuvens um conjunto de aplicações base
 O Spring Cloud Config fornece suporte do lado do servidor e do lado do cliente para configuração externalizada em um sistema distribuído. Com o Config Server, você tem um local central para gerenciar propriedades externas para aplicativos em todos os ambientes.
 **by Pivotal Software**
 
+No nosso exemplo estamos utilizando o Spring Start Project para compor o projeto de construção do servidor de configurações na nuvem. Selecionamos apenas o Actuator e Config Server, como as dependências necessárias.  
 ![Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-dependencies.png)
 
 ![Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-structure.png)
