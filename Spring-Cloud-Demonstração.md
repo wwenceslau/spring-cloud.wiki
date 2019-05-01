@@ -21,3 +21,9 @@ O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura b
 
 O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos e serviços seguros com o mínimo de problemas. Um modelo declarativo que pode ser fortemente configurado externamente (ou centralmente) presta-se à implementação de grandes sistemas de componentes remotos cooperativos, geralmente com um serviço central de gerenciamento de identidades.
 **by Pivotal Software**
+
+
+# Spring Cloud Zuul
+
+A Spring Cloud Zuul foi incorporado para facilitar o desenvolvimento de um caso de uso comum em que um aplicativo de UI deseja fazer chamadas de proxy para um ou mais serviços de backend. Esse recurso é útil para uma interface de usuário fazer proxy para os serviços de backend que requer, evitando a necessidade de gerenciar as preocupações de CORS e autenticação de forma independente para todos os backends.
+**by Pivotal Software**
