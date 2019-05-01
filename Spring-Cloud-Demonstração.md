@@ -7,12 +7,20 @@ Projeto que demonstra como construir nas nuvens um conjunto de aplicações base
 O Spring Cloud Config fornece suporte do lado do servidor e do lado do cliente para configuração externalizada em um sistema distribuído. Com o Config Server, você tem um local central para gerenciar propriedades externas para aplicativos em todos os ambientes.
 **by Pivotal Software**
 
-No nosso exemplo estamos utilizando o Spring Start Project para compor o projeto de construção do servidor de configurações na nuvem. Selecionamos apenas o Actuator e Config Server, como as dependências necessárias.  
+
+No nosso exemplo estamos utilizando o **Spring Start Project** para compor o projeto de construção do servidor de configurações na nuvem. Após informar todas as características do projeto como `nome, grupo, versão da aplicação, versão do java, etc.`, selecionamos apenas o **`Actuator`** e **`Config Server`**, como as dependências necessárias.
+
 ![Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-dependencies.png)
 
+Finalizando o processo de criação, temos a estrutura do projeto.
+ 
 ![Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-structure.png)
 
+Como na criação do prometo definimos o **`Maven`** como o tipo do projeto, é criado o arquivo POM que possui as informações básicas do projeto, bem como as diretivas de como o artefato final deste projeto deve ser construído. 
+
 ![Config Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-pom.png)
+
+
 
 ![Application yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application-yml.png)
 
