@@ -61,6 +61,19 @@ Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhos
 O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura baseada em micros serviço. Tentar configurar manualmente cada cliente ou alguma forma de convenção pode ser difícil de fazer e pode ser frágil. Eureka é o Netflix Service Discovery Server. O servidor pode ser configurado e implementado para estar altamente disponível, com cada servidor replicando o estado sobre os serviços registrados para os outros.
 **by Pivotal Software**
 
+
+![Discovery Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-project-dependencies.png)
+
+![Discovery Server Prolect Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-project-structure.png)
+
+![Discovery Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-pom.png)
+
+![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
+
+![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
+
+![Discovery Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-application.png)
+
 ![Eureka Server](https://github.com/wwenceslau/spring-cloud/blob/master/docs/EurekaDashBoard.png)
 
 
