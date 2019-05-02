@@ -31,7 +31,7 @@ Na declaração de dependências, temos:
 
 
 Os próximos artefatos importantes para o projeto são, o arquivo `application.yml` e o `bootstrap.yml`.
-* **application.yml:** Por padrão o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo são declaradas as configurações que serão substituidas no starter do Spring boot e serão usadas no projeto.
+* **application.yml:** Por padrão o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo são declaradas as configurações que serão substituídas no starter do Spring boot e serão usadas no projeto.
 Como estamos criando o servidor de configurações no ambiente, este é o único projeto que terá este arquivo definido na sua pasta de recursos (src/main/resources).
 
 Aqui definimos que:
@@ -79,14 +79,15 @@ Na declaração de dependências, temos:
 * **spring-cloud-starter-netflix-eureka-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de descoberta sem muito esforço adicional, apenas algumas configurações no `discovery-server.yml`.
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
+Os próximos artefatos importantes para o projeto são, o arquivo `discovery-server.yml` e o `bootstrap.yml`.
 * **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
 ![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
 
-* **discovery-server.yml:** Para configurar os parâmetros necessários que serão substituidos no starter do Spring boot e serão usadas no projeto.
+* **discovery-server.yml:** Para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
 
 Aqui definimos que:
-1. O servidor irá rodar na `porta 8760`;
+1. O servidor irá rodar na `porta 8761`;
 2. Host onde o será iniciado o servidor do Eureka.
 3. Definimos que mesmo sendo um servidor de descoberta, ele deve se auto registrar.
 4. Os clientes do Eureka obtêm as informações de registro do servidor e as armazenam no local. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como essa aplicação é o próprio Servidor do Eureka, desabilitamos esta busca.
@@ -94,7 +95,11 @@ Aqui definimos que:
 
 ![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
 
+Para o projeto ser um servidor de descoberta, apenas a classe **DiscoveryServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada a anotação `**@EnableEurekaServer**` para que as funcionalidades padrões para servidor de descoberta fiquem ativas. Declaramos também a anotação `**@RefreshScope**` para que o servidor de descoberta localize e utilize as configurações no servidor de configurações.
+
 ![Discovery Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-application-new.png)
+
+Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhost:8761** e verificar se o serviço está ativo e auto registrado. O dashboard do servidor de descoberta será aberto no navegador.
 
 ![Eureka Server](https://github.com/wwenceslau/spring-cloud/blob/master/docs/EurekaDashBoard.png)
 
