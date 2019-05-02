@@ -45,7 +45,11 @@ Aqui definimos que:
 
 ![Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-bootstrap-yml.png)
 
+Para o projeto ser um servidor de configurações, apenas a classe **ConfigServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada apenas a anotação `**@EnableConfigserver**` para que as funcionalidades padrões para servidor de configurações fiquem ativas. 
+
 ![Config Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application.png)
+
+Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhost:8760/config-server/default** e verificar se o serviço está ativo e suas configurações. Aqui temos o `nome` do micro serviço, a `versão`, o `caminho` onde os arquivos de configurações ficam disponíveis na rede ou na nuvem, etc..
 
 ![default](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-default.png)
 
