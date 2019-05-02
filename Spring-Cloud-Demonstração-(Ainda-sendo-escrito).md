@@ -72,7 +72,7 @@ O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura b
 
 ![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
 
-![Discovery Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-application.png)
+![Discovery Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-application-new.png)
 
 ![Eureka Server](https://github.com/wwenceslau/spring-cloud/blob/master/docs/EurekaDashBoard.png)
 
