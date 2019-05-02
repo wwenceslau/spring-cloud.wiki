@@ -32,6 +32,12 @@ Na declaração de dependências, temos:
 
 Os próximos artefatos importantes para o projeto são, o arquivo `application.yml` e o `bootstrap.yml`.
 * **application.yml:** Por padrão o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo são declaradas as configurações que serão substituidas no starter do Spring boot e serão usadas no projeto.
+Como estamos criando o servidor de configurações no ambiente, este é o único projeto que terá este arquivo definido na sua pasta de recursos (src/main/resources).
+
+Aqui definimos que:
+1. O servidor irá rodar na `porta 8760`;
+2. O caminho onde serão armazenados e disponibilizados os arquivos de configurações centralizados. O `file:///+path`, informa o local de armazenamento dos arquivos de configurações.
+3. Definimos como os arquivos serão armazenados. O `native`, informa que será usada uma pasta local no ambiente do próprio servidor. Existem outras possibilidades de armazenamento, como um repositório GIT. Para mais detalhes consulte a documentação oficial [aqui.](https://cloud.spring.io/spring-cloud-static/Greenwich.RELEASE/single/spring-cloud.html#_environment_repository) 
 
 ![Application yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application-yml.png)
 
