@@ -75,11 +75,22 @@ O arquivo **POM** do servidor de descoberta possui as informações básicas, be
 
 Na declaração de dependências, temos:
 * **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
-* **spring-cloud-starter-config:** Se trata da dependência o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo bootstrap.yml qual o host do Config Server.
+* **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo `bootstrap.yml` qual o host do Config Server.
 * **spring-cloud-starter-netflix-eureka-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de descoberta sem muito esforço adicional, apenas algumas configurações no `discovery-server.yml`.
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
+
 ![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
+
+* **discovery-server.yml:** Para configurar os parâmetros necessários que serão substituidos no starter do Spring boot e serão usadas no projeto.
+
+Aqui definimos que:
+1. O servidor irá rodar na `porta 8760`;
+2. Host onde o será iniciado o servidor do Eureka.
+3. Definimos que mesmo sendo um servidor de descoberta, ele deve se auto registrar.
+4. Os clientes do Eureka obtêm as informações de registro do servidor e as armazenam no local. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como essa aplicação é o próprio Servidor do Eureka, desabilitamos esta busca.
+5. Como o servidor de descoberta se auto registrará, informamos a localização do servidor Eureka.
 
 ![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
 
