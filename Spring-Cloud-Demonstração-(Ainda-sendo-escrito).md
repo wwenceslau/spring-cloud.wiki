@@ -61,12 +61,23 @@ Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhos
 O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura baseada em micros serviço. Tentar configurar manualmente cada cliente ou alguma forma de convenção pode ser difícil de fazer e pode ser frágil. Eureka é o Netflix Service Discovery Server. O servidor pode ser configurado e implementado para estar altamente disponível, com cada servidor replicando o estado sobre os serviços registrados para os outros.
 **by Pivotal Software**
 
+Para compor o projeto de construção do servidor de descoberta na nuvem, informamos todas as características do projeto como `nome, grupo, versão da aplicação, versão do java, etc.`, selecionamos apenas o **`Actuator`** e **`Config Client`** e o **`Eureka Server`**, como as dependências necessárias.
 
 ![Discovery Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-project-dependencies.png)
 
+Finalizando o processo de criação, temos a estrutura do projeto criada pelo Spring Starter.
+
 ![Discovery Server Prolect Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-project-structure.png)
 
+O arquivo **POM** do servidor de descoberta possui as informações básicas, bem como as diretivas de como o artefato final deste projeto deve ser construído.
+
 ![Discovery Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-pom.png)
+
+Na declaração de dependências, temos:
+* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
+* **spring-cloud-starter-config:** Se trata da dependência o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo bootstrap.yml qual o host do Config Server.
+* **spring-cloud-starter-netflix-eureka-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de descoberta sem muito esforço adicional, apenas algumas configurações no `discovery-server.yml`.
+* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
 ![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
 
