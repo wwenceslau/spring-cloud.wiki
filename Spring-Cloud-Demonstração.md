@@ -25,12 +25,17 @@ Abordaremos apenas configurações específicas do projeto. Para maiores informa
 Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que se atenha apenas com a implementação do produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa ou em casos mais simples usando o `application.yml`.
 
 Na declaração de dependências, temos:
-* **spring-boot-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
+* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
 * **spring-cloud-config-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de Configuração sem muito esforço adicional, apenas algumas configurações no `application.yml`.
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
 
+Os próximos artefatos importantes para o projeto são, o arquivo `application.yml` e o `bootstrap.yml`.
+* **application.yml:** Por padrão o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo são declaradas as configurações que serão substituidas no starter do Spring boot e serão usadas no projeto.
+
 ![Application yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application-yml.png)
+
+* **bootstrap.yml:** Esse arquivo deve ser criado, pois não vem por padrão do spring starter e é usado para realizar algumas configurações de inicialização do nosso parent, como o nome da aplicação no ecossistema do Spring Cloud e a conexão com um Servidor de Configuração. Todos os projetos que por definição forem utilizar os recursos do servidor de configurações na nuvem, devem ter esse arquivo definido.
 
 ![Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-bootstrap-yml.png)
 
