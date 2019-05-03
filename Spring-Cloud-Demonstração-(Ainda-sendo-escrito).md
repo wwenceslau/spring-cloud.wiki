@@ -126,6 +126,8 @@ A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento 
 
 ![Gateway Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-yml.png)
 
+Para o projeto ser um servidor de proxy, apenas a classe **GatewayServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `@SpringBootApplication` e precisa ser declarada a anotação `@EnableZuulProxy` para que as funcionalidades padrões do servidor de proxy fiquem ativas, da mesma forma declaramos a anotação `@EnableEurekaClient` para que as funcionalidades padrões para registro no servidor de descoberta também fiquem ativas. Por fim, declaramos a anotação `@RefreshScope` para que o servidor de proxy localize e utilize as configurações no servidor de configurações.
+
 ![Gateway Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-application.png)
 
 Existem vários filtros Zuul disponíveis e também podemos criar nosso próprio personalizado:
