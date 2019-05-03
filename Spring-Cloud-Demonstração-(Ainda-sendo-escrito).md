@@ -120,7 +120,17 @@ A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento 
 
 ![Gateway Server Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-project-structure.png)
 
+O arquivo **POM** do servidor de proxy possui as informações básicas, bem como as diretivas de como o artefato final deste projeto deve ser construído.
+
 ![Gateway Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-pom.png)
+
+Na declaração de dependências, temos:
+
+* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o /health e /Infor por exemplo.
+* **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo bootstrap.yml qual o host do Config Server.
+* **spring-cloud-starter-netflix-eureka-client:** Se trata da dependência que o Spring fornece para que os micro serviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint apenas.
+* **spring-cloud-starter-netfix-zuul:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de proxy sem muito esforço adicional, apenas algumas configurações no gateway-server.yml.
+* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
 Os próximos artefatos importantes para o projeto são, o arquivo `gateway-server.yml` e o `bootstrap.yml`.
 
