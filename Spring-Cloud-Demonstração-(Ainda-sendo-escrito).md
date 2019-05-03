@@ -116,11 +116,11 @@ O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos
 A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento de um caso de uso comum em que um aplicativo de UI deseja fazer chamadas de proxy para um ou mais serviços de backend. Esse recurso é útil para uma interface de usuário fazer proxy para os serviços de backend, evitando a necessidade de gerenciar as preocupações de CORS e autenticação de forma independente para todos os backends.
 **by Pivotal Software**
 
-Para compor o projeto de construção do servidor de proxy na nuvem, informamos todas as características do projeto como nome, grupo, versão da aplicação, versão do java, etc., selecionamos apenas o Actuator, Config Client, Eureka Discovery e Zuul, como as dependências necessárias.
+Para compor o projeto de construção do servidor de proxy na nuvem, informamos todas as características do projeto como `nome`, `grupo`, `versão da aplicação,` `versão do java`, etc., selecionamos apenas o `Actuator`, `Config Client`, `Eureka Discovery` e `Zuul`, como as dependências necessárias.
 
 ![Gateway Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-project-dependencies.png)
 
-Finalizando o processo de criação, temos a estrutura do projeto criada pelo Spring Starter.
+Finalizando o processo de criação, temos a estrutura do projeto criada pelo **Spring Starter**.
 
 ![Gateway Server Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-project-structure.png)
 
@@ -130,10 +130,10 @@ O arquivo **POM** do servidor de proxy possui as informações básicas, bem com
 
 Na declaração de dependências, temos:
 
-* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o /health e /Infor por exemplo.
-* **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo bootstrap.yml qual o host do Config Server.
+* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o `/health` e `/Infor` por exemplo.
+* **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo `bootstrap.yml` qual o host do Config Server.
 * **spring-cloud-starter-netflix-eureka-client:** Se trata da dependência que o Spring fornece para que os micro serviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint apenas.
-* **spring-cloud-starter-netfix-zuul:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de proxy sem muito esforço adicional, apenas algumas configurações no gateway-server.yml.
+* **spring-cloud-starter-netfix-zuul:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de proxy sem muito esforço adicional, apenas algumas configurações no `gateway-server.yml`.
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
 Os próximos artefatos importantes para o projeto são, o arquivo `gateway-server.yml` e o `bootstrap.yml`.
