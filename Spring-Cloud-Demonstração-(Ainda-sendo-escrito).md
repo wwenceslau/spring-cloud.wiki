@@ -132,4 +132,4 @@ Existem vários filtros Zuul disponíveis e também podemos criar nosso próprio
 
 ![Gateway Server Prefilter](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-prefilter-zuul.png)
 
-Este filtro simples apenas adiciona um cabeçalho chamado "Authorization" à solicitação, para que o token obtido no servidor de autorização seja repassado ao micro serviço que foi solicitado, além disso, faz o log das informações no console da IDE - mas, é claro, os filtros podem ficar tão complexos quanto se precisar aumentar nossas solicitações aqui.
+Este filtro simples apenas adiciona o cabeçalho chamado `"Authorization"` à solicitação, para que o token obtido no servidor de autorização e enviado no contexto da requisição, seja repassado ao micro serviço que foi solicitado, onde será usado no processo de validação de acesso ao recurso. Além disso, faz o log das informações no console da IDE - mas, é claro, os filtros podem ficar tão complexos quanto se precisar aumentar nossas solicitações aqui.
