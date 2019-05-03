@@ -116,7 +116,7 @@ O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos
 A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento de um caso de uso comum em que um aplicativo de UI deseja fazer chamadas de proxy para um ou mais serviços de backend. Esse recurso é útil para uma interface de usuário fazer proxy para os serviços de backend, evitando a necessidade de gerenciar as preocupações de CORS e autenticação de forma independente para todos os backends.
 **by Pivotal Software**
 
-Para compor o projeto de construção do servidor de proxy na nuvem, informamos todas as características do projeto como `nome`, `grupo`, `versão da aplicação,` `versão do java`, etc., selecionamos apenas o `Actuator`, `Config Client`, `Eureka Discovery` e `Zuul`, como as dependências necessárias.
+Para compor o projeto de construção do servidor de proxy na nuvem, informamos todas as características do projeto como `nome`, `grupo`, `versão da aplicação,` `versão do java`, etc., selecionamos apenas o `**Actuator**`, `**Config Client**`, `**Eureka Discovery**` e `**Zuul**`, como as dependências necessárias.
 
 ![Gateway Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-project-dependencies.png)
 
