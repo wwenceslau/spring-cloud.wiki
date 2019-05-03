@@ -84,7 +84,7 @@ Os próximos artefatos importantes para o projeto são, o arquivo `discovery-ser
 
 ![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
 
-* **discovery-server.yml:** Para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
+* **discovery-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
 
 Aqui definimos que:
 1. O servidor irá rodar na `porta 8761`;
@@ -122,7 +122,25 @@ A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento 
 
 ![Gateway Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-pom.png)
 
+Os próximos artefatos importantes para o projeto são, o arquivo `gateway-server.yml` e o `bootstrap.yml`.
+
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
+
 ![Gateway Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-bootstrap-yml.png)
+
+* **gateway-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
+
+Aqui definimos que:
+
+1. O servidor irá rodar na porta 8763;
+2. Host e a porta onde está localizado o servidor do Eureka.
+3. Definimos que o servidor de proxy deve se registrar no servidor de descoberta.
+4. Os clientes Eureka buscam as informações do registro do servidor e armazenam-no localmente. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como o servidor de proxy é um cliente Eureka, ativamos essa propriedade `fetchRegistry`.
+5. Informamos o caminho completo para localização do servidor Eureka no `DefaultZone`.
+6. Os cabeçalhos sensíveis são eliminados dos pedidos `zuulproxy `para cima e para baixo e são definidos como `Cookie,Set-Cookie,Authorization` por padrão. Como os cabeçalhos sensíveis são configuráveis ​​apenas por rota e não globalmente, o Proxy Zuul retira os cabeçalhos Authorization, o que significa que temos que definir manualmente as rotas para definir sensitiveHeaders=Cookie,Set-Cookie em cada.
+7. Definimos o número máximo de conexões totais que o proxy pode manter aberto para os back-ends em `zuul.host.max-total-connections`.
+8. Definimos o número máximo de conexões que podem ser usadas por uma única rota em `zuul.host.max-per-route-connections`.
+9. Definimos o uso de Eureka com Ribbon em `ribbon.eureka.enabled=true`.
 
 ![Gateway Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-yml.png)
 
