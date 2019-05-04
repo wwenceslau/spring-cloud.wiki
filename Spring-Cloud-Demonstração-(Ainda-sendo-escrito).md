@@ -81,9 +81,12 @@ Na declaração de dependências, temos:
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
 Os próximos artefatos importantes para o projeto são, o arquivo `discovery-server.yml` e o `bootstrap.yml`.
-* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
 ![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
+
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
+
+![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
 
 * **discovery-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
 
@@ -94,15 +97,15 @@ Aqui definimos que:
 4. Os clientes do Eureka obtêm as informações de registro do servidor e as armazenam no local. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como essa aplicação é o próprio Servidor do Eureka, desabilitamos esta busca.
 5. Como o servidor de descoberta se auto registrará, informamos a localização do servidor Eureka.
 
-![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
-
-Para o projeto ser um servidor de descoberta, apenas a classe **DiscoveryServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada a anotação `**@EnableEurekaServer**` para que as funcionalidades padrões para servidor de descoberta fiquem ativas. Declaramos também a anotação `**@RefreshScope**` para que o servidor de descoberta localize e utilize as suas configurações no servidor de configurações.
+### DiscoveryServerApplication
 
 ![Discovery Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-application-new.png)
 
-Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhost:8761** e verificar se o serviço está ativo e auto registrado. O dashboard do servidor de descoberta será aberto no navegador.
+Para o projeto ser um servidor de descoberta, apenas a classe **DiscoveryServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada a anotação `**@EnableEurekaServer**` para que as funcionalidades padrões para servidor de descoberta fiquem ativas. Declaramos também a anotação `**@RefreshScope**` para que o servidor de descoberta localize e utilize as suas configurações no servidor de configurações.
 
 ![Eureka Server](https://github.com/wwenceslau/spring-cloud/blob/master/docs/EurekaDashBoard.png)
+
+Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhost:8761** e verificar se o serviço está ativo e auto registrado. O dashboard do servidor de descoberta será aberto no navegador.
 
 
 
