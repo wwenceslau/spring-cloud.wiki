@@ -114,7 +114,7 @@ Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhos
 O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos e serviços seguros com o mínimo de problemas. Um modelo declarativo que pode ser fortemente configurado externamente (ou centralmente) presta-se à implementação de grandes sistemas de componentes remotos cooperativos, geralmente com um serviço central de gerenciamento de identidades. Com base no Spring Boot e no Spring Security OAuth2, podemos criar rapidamente sistemas que implementam padrões comuns, como logon único, relé de token e troca de tokens. 
 **by Pivotal Software**
 
-Para compor o projeto de construção do servidor de autorização e autenticação na nuvem, informamos todas as características do projeto como `nome`, `grupo`, `versão da aplicação`, `versão do java`, `etc.`, selecionamos apenas o `**Actuator**`,  `**Config Client**`, `**Eureka Discovery**`, `**Cloud OAuth2**`, `**JPA**` e `**MySql**`, como as dependências necessárias.
+Para compor o projeto de construção do servidor de autorização e autenticação na nuvem, informamos todas as características do projeto como `nome`, `grupo`, `versão da aplicação`, `versão do java`, `etc.`, selecionamos apenas o **`Actuator`**,  **`Config Client`**, **`Eureka Discovery`**, **`Cloud OAuth2`**, **`JPA`** e **`MySql`**, como as dependências necessárias.
 
 ![Auth Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-project-dependencies.png)
 
@@ -195,11 +195,19 @@ Na classe **AuthorizationServerConfiguration.java** vimos a anotação `@Configu
 
 Na classe **ResourceServerConfiguration.java** definimos a anotação `@EnableResourceServer` que habilita um `FilterSpring Security` que autentica as requisições com base no token OAuth2 disponibilizado ao cliente. Temos um método configure que restringe as requisições com base nos escopos disponíveis.
 
-Para ter acesso a todos os fontes relacionados ao projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud) E para saber mais sobre Spring Cloud Security acessem o [link.](https://spring.io/projects/spring-cloud-security)
+Para ter acesso a todos os fontes relacionados ao projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud)
+
+E para saber mais sobre Spring Cloud Security acessem o [link.](https://spring.io/projects/spring-cloud-security)
 
 ### Teste do servidor de segurança
 
 ![Auth Server Postman Teste 1](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste1.png)
+
+Para a solicitação do token pelo cliente ao servidor, algumas regras devem ser respeitadas, como:
+1. O cliente deverá estar registrado no servidor de autorização e deve enviar o `client-id` e o `client-secret` que configuramos no arquivo `auth-server.yml` codificado no formato **Base64**, respeitando o padrão `id**:**secret`, separados por dois pontos.
+2. Precisará enviar como `query params` (parâmetros passados após o sinal '?' na url do recurso), os valores para o `grant_type = password`, para o `username `e `password`, o nome de usuário e senha cadastrados na base de dados do OAuth2. Para ter acesso aos scripts sql (ddl e mdl) para a base OAuth2 do projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud)
+3. O `HTTP Method` como **POST**.
+4. O `Content-type` como **application/json**.
 
 ![Auth Server Postman Teste 2](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste2.png)
 
