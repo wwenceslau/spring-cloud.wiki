@@ -29,8 +29,8 @@ Na declaração de dependências, temos:
 * **spring-cloud-config-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de Configuração sem muito esforço adicional, apenas algumas configurações no `application.yml`.
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
-
 Os próximos artefatos importantes para o projeto são, o arquivo `application.yml` e o `bootstrap.yml`.
+
 * **application.yml:** Por padrão o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo são declaradas as configurações que serão substituídas no starter do Spring boot e serão usadas no projeto.
 Como estamos criando o servidor de configurações no ambiente, este é o único projeto que terá este arquivo definido na sua pasta de recursos (src/main/resources).
 
@@ -137,6 +137,35 @@ Os próximos artefatos importantes para o projeto são, o arquivo `auth-server.y
 * **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
 ![Auth Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-bootstrap-yml.png)
+
+* **auth-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
+
+Aqui definimos que:
+
+1. O servidor irá rodar na porta 8762;
+2. Host e a porta onde está localizado o servidor do Eureka.
+3. Definimos que o servidor de segurança deve se registrar no servidor de descoberta.
+4. Os clientes Eureka buscam as informações do registro do servidor e armazenam-no localmente. Depois disso, os clientes usam essa informação para encontrar outros serviços. O servidor de segurança é um cliente Eureka mas comumente não tem interação com outros serviços na nuvem, desativamos essa propriedade fetchRegistry.
+5. Informamos o caminho completo para localização do servidor Eureka no DefaultZone.
+6. Informamos as configurações de segurança para o servidor:
+* **access-token-validity-seconds:** Tempo, em segundos, de validade do token de acesso.
+* **authorized-grant-types:** Qual o tipo do pedido de concessão de acesso. Se o Client vai solicitar um token utilizando usuário e senha.
+* **client-id:** Identificador único que será usado pelo Client para solicitar concessão de acesso.
+* **client-secret:** Uma senha usada em conjunto com o client-id como autenticação básica do client que está tentando obter um token de acesso.
+* **resource-ids:** Identificador dos recursos disponíveis, se especificado aqui também deve ser especificado no servidor de recursos.
+* **scope:** Os escopos que o Client terá acesso.
+7. Configurações para acesso ao banco de dados:
+* **spring.datasource.data:** Um arquivo .sql que será executado na inicialização da aplicação, ele será executado após a propriedade schema.
+* **spring.datasource.driver-class-name:** Classe do driver JDBC.
+* **spring.datasource.password:** Senha de acesso ao banco de dados.
+* **spring.datasource.platform:** Plataforma de persistência.
+* **spring.datasource.schema:** Arquivo com a estrutura do banco de dados. Como as classes que mapeiam os dados de segurança então nas bibliotecas do Spring, elas não são criadas automaticamente pelo JPA.
+* **spring.datasource.url:** Url de acesso ao banco de dados.
+* **spring.datasource.username:** Usuário de acesso ao banco de dados.
+* **spring.datasource.jpa.database-platform:** Classe que possui a implementação que possibilita a geração SQL para a plataforma de persistência especificada, para que todo o SQL gerado pelo JPA seja compatível com o banco de dados escolhido.
+* **spring.datasource.jpa.generate-ddl:** Informar se durante a inicialização será necessário gerar as estruturas do banco de dados com base nas anotações JPA.
+* **spring.datasource.jpa.hibernate.ddl-auto:** Caso a propriedade generate-ddl esteja marcada como true, aqui deverá ser informada qual a política de geração do schema do banco de dados.
+* **spring.datasource.jpa.hibernate.show-sql:** Se habilitada, será gerado um log com o sql gerado pelo JPA. Use somente em Homologação.
 
 ![Auth Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-yml.png)
 
