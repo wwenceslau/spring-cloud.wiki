@@ -201,6 +201,8 @@ E para saber mais sobre Spring Cloud Security acessem o [link.](https://spring.i
 
 ### Teste do servidor de segurança
 
+Utilizaremos o **Postman** como ferramenta de testes dos recursos dos micro serviços para o projeto.
+
 ![Auth Server Postman Teste 1](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste1.png)
 
 Para a solicitação do token pelo cliente ao servidor, algumas regras devem ser respeitadas, como:
@@ -217,7 +219,11 @@ Como resultado o OAuth2 envia uma resposta padrão no formato **JSON**:
 * **expire_in:** O tempo de validade do token, em segundos.
 * **scope:** O escopo de permissão que o token terá para acessar os recursos.
 
+
 ![Auth Server Postman Teste 2](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste2.png)
+
+Com o token recebido, acessamos os recursos protegidos do micro serviço Order, para verificar se o mesmo estava em execução.
+ 
 
 
 # Spring Cloud Routing and Filtering
