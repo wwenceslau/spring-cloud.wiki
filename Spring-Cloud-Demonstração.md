@@ -286,3 +286,10 @@ Para o projeto ser um servidor de proxy, apenas a classe **GatewayServerApplicat
 Existem vários filtros Zuul disponíveis e também podemos criar nosso próprio personalizado:
 
 Este filtro simples estende da classe abstrata `ZuulFilter` e apenas adiciona o cabeçalho chamado `"Authorization"` à solicitação, para que o token obtido no servidor de autorização e enviado no contexto da requisição, seja repassado ao micro serviço que foi solicitado, onde será usado no processo de validação de acesso ao recurso. Além disso, faz o log das informações no console da IDE - mas, é claro, os filtros podem ficar tão complexos quanto se precisar aumentar nossas solicitações aqui.
+
+### Referências:
+
+**Spring Cloud:** [https://spring.io/projects/spring-cloud](https://spring.io/projects/spring-cloud)
+**JWT:** [https://jwt.io/introduction/](https://jwt.io/introduction/)
+**NetFlix OSS:** [https://github.com/Netflix](https://github.com/Netflix)
+**OAuth Authorization Framework:** [https://tools.ietf.org/html/rfc6749](https://tools.ietf.org/html/rfc6749)
