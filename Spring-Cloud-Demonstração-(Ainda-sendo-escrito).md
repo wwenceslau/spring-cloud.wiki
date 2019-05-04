@@ -107,15 +107,34 @@ Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhos
 
 # Spring Cloud Security
 
-O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos e serviços seguros com o mínimo de problemas. Um modelo declarativo que pode ser fortemente configurado externamente (ou centralmente) presta-se à implementação de grandes sistemas de componentes remotos cooperativos, geralmente com um serviço central de gerenciamento de identidades.
+O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos e serviços seguros com o mínimo de problemas. Um modelo declarativo que pode ser fortemente configurado externamente (ou centralmente) presta-se à implementação de grandes sistemas de componentes remotos cooperativos, geralmente com um serviço central de gerenciamento de identidades. Com base no Spring Boot e no Spring Security OAuth2, podemos criar rapidamente sistemas que implementam padrões comuns, como logon único, relé de token e troca de tokens. 
 **by Pivotal Software**
 
+Para compor o projeto de construção do servidor de autorização e autenticação na nuvem, informamos todas as características do projeto como `nome`, `grupo`, `versão da aplicação`, `versão do java`, `etc.`, selecionamos apenas o `**Actuator**`,  `**Config Client**`, `**Eureka Discovery**`, `**Cloud OAuth2**`, `**JPA**` e `**MySql**`, como as dependências necessárias.
 
 ![Auth Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-project-dependencies.png)
 
+Finalizando o processo de criação, temos a estrutura do projeto criada pelo Spring Starter.
+
 ![Auth Server Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-project-structure.png)
 
+O arquivo POM do servidor de segurança possui as informações básicas, bem como as diretivas de como o artefato final deste projeto deve ser construído.
+
 ![Auth Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-pom.png)
+
+Na declaração de dependências, temos:
+
+* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o `/health` e `/Infor` por exemplo.
+* **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo `bootstrap.yml` qual o host do Config Server.
+* **spring-cloud-starter-eureka:** Se trata da dependência que o Spring fornece para que os micro serviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint apenas.
+* **spring-cloud-starter-oauth2:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de segurança (Autorização e Autenticação) sem muito esforço adicional, apenas algumas configurações no `auth-server.yml`.
+* **spring-boot-starter-data-jpa:** Se trata da dependência que o Spring fornece para trabalhar com nossa camada de persistência. Ela já fornece tudo que precisamos como por exemplo: `spring-data-jpa`, `spring-orm` e o `hibernate`.
+* **mysql-connector-java:** Se trata da dependência para o driver `JDBC do MySql` (Banco de Dados que vamos utilizar).
+* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
+
+Os próximos artefatos importantes para o projeto são, o arquivo `auth-server.yml` e o `bootstrap.yml`.
+
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
 ![Auth Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-bootstrap-yml.png)
 
