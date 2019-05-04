@@ -111,6 +111,25 @@ O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos
 **by Pivotal Software**
 
 
+![Auth Server Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-project-dependencies.png)
+
+![Auth Server Project Structure](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-project-structure.png)
+
+![Auth Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-pom.png)
+
+![Auth Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-bootstrap-yml.png)
+
+![Auth Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-yml.png)
+
+![Auth Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-application.png)
+
+![Auth Server Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-java-class.png)
+
+![Auth Server Authorization Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-authorization-server-class.png)
+
+![Auth Server Resource Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-resource-server-class.png)
+
+
 # Spring Cloud Routing and Filtering
 
 A Spring Cloud criou um proxy Zuul incorporado para facilitar o desenvolvimento de um caso de uso comum em que um aplicativo de UI deseja fazer chamadas de proxy para um ou mais serviços de backend. Esse recurso é útil para uma interface de usuário fazer proxy para os serviços de backend, evitando a necessidade de gerenciar as preocupações de CORS e autenticação de forma independente para todos os backends.
