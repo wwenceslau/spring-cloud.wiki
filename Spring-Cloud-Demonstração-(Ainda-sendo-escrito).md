@@ -179,13 +179,17 @@ Aqui definimos que:
 
 Para o projeto ser um servidor de segurança (Autorização e autenticação), a classe **AuthServerApplication.java** é criada automaticamente pelo maven e outras como `AuthorizationServerConfiguration.java`, `ResourceServerConfiguration.java`, `CorsFilterConfiguration.java` e `WebSecurityConfig.java`, que precisamos definir para especificar as configurações necessárias. Na classe principal da aplicação Spring boot já vem por padrão a anotação @SpringBootApplication e precisa ser declarada a anotação @EnableEurekaClient para que as funcionalidades padrões para registro no servidor de descoberta também fiquem ativas. Por fim, declaramos a anotação @RefreshScope para que o servidor de proxy localize e utilize as suas configurações no servidor de configurações.
 
-Estrutura completa do projeto:
+### Estrutura completa do projeto:
 
 ![Auth Server Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-java-class.png)
+
+### AuthorizationServerConfiguration
 
 ![Auth Server Authorization Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-authorization-server-class.png)
 
 Na classe **AuthorizationServerConfiguration.java** vimos a anotação `@Configuration` que informa ao Spring boot que essa classe é uma classe de configuração e que deverá ser instanciada na inicialização da aplicação. Precisa ser declarada também a anotação` @EnableAuthorizationServer` para que as funcionalidades padrões do servidor de autorização **OAuth2 **fiquem ativas, disponibilizando um `AuthorizationEndpoint` e um `TokenEndpoint`.
+
+### ResourceServerConfiguration
 
 ![Auth Server Resource Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-resource-server-class.png)
 
