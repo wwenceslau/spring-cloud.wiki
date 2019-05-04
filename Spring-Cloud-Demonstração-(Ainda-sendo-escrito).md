@@ -204,10 +204,18 @@ E para saber mais sobre Spring Cloud Security acessem o [link.](https://spring.i
 ![Auth Server Postman Teste 1](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste1.png)
 
 Para a solicitação do token pelo cliente ao servidor, algumas regras devem ser respeitadas, como:
-1. O cliente deverá estar registrado no servidor de autorização e deve enviar o `client-id` e o `client-secret` que configuramos no arquivo `auth-server.yml` codificado no formato **Base64**, respeitando o padrão `id**:**secret`, separados por dois pontos.
-2. Precisará enviar como `query params` (parâmetros passados após o sinal '?' na url do recurso), os valores para o `grant_type = password`, para o `username `e `password`, o nome de usuário e senha cadastrados na base de dados do OAuth2. Para ter acesso aos scripts sql (ddl e mdl) para a base OAuth2 do projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud)
+1. O cliente deverá estar registrado no servidor de autorização e deve enviar o `client-id` e o `client-secret` que configuramos no arquivo `auth-server.yml` codificado no formato **Base64**, respeitando o padrão **`id:secret`**, separados por dois pontos.
+2. Precisará enviar como `query params` (parâmetros passados após o sinal '?' na url do recurso), os valores para o `grant_type = password`, para o `username `e `password`, o nome de usuário e senha cadastrados na base de dados do OAuth2, respectivamente. Para ter acesso aos scripts sql (ddl e mdl) para a base OAuth2 do projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud)
 3. O `HTTP Method` como **POST**.
 4. O `Content-type` como **application/json**.
+
+Como resultado o OAuth2 envia uma resposta padrão no formato **JSON**:
+
+* **access_token:** O token de acesso que o cliente irá utilizar para solicitar acesso aos recursos protegidos dos micro serviços.
+* **token_type:** O tipo de token que o cliente deverá enviar no cabeçalho das requisições para os recursos.
+* **refresh_token:** A cada interação entre cliente e o servidor de recurso esse token pode ser utilizado para renovar o token sendo utilizado atualmente. Isso evita que o token expire enquanto o usuário ainda está interagindo com o site.
+* **expire_in:** O tempo de validade do token, em segundos.
+* **scope:** O escopo de permissão que o token terá para acessar os recursos.
 
 ![Auth Server Postman Teste 2](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste2.png)
 
