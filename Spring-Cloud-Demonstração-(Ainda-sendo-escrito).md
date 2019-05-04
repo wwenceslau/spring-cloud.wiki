@@ -129,6 +129,10 @@ O Spring Cloud Security oferece um conjunto de primitivos para criar aplicativos
 
 ![Auth Server Resource Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-resource-server-class.png)
 
+![Auth Server Postman Teste 1](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste1.png)
+
+![Auth Server Postman Teste 2](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste2.png)
+
 
 # Spring Cloud Routing and Filtering
 
