@@ -138,9 +138,11 @@ Na declaração de dependências, temos:
 
 Os próximos artefatos importantes para o projeto são, o arquivo `auth-server.yml` e o `bootstrap.yml`.
 
+![Auth Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-bootstrap-yml.png)
+
 * **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
-![Auth Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-bootstrap-yml.png)
+![Auth Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-yml.png)
 
 * **auth-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
 
@@ -171,7 +173,7 @@ Aqui definimos que:
 * **spring.datasource.jpa.hibernate.ddl-auto:** Caso a propriedade generate-ddl esteja marcada como true, aqui deverá ser informada qual a política de geração do schema do banco de dados.
 * **spring.datasource.jpa.hibernate.show-sql:** Se habilitada, será gerado um log com o sql gerado pelo JPA. Use somente em Homologação.
 
-![Auth Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-yml.png)
+### AuthServerApplication
 
 ![Auth Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-application.png)
 
@@ -213,9 +215,11 @@ Na declaração de dependências, temos:
 
 Os próximos artefatos importantes para o projeto são, o arquivo `gateway-server.yml` e o `bootstrap.yml`.
 
+![Gateway Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-bootstrap-yml.png)
+
 * **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
-![Gateway Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-bootstrap-yml.png)
+![Gateway Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-yml.png)
 
 * **gateway-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
 
@@ -231,14 +235,16 @@ Aqui definimos que:
 8. Definimos o número máximo de conexões que podem ser usadas por uma única rota em `zuul.host.max-per-route-connections`.
 9. Definimos o uso de Eureka com Ribbon em `ribbon.eureka.enabled=true`.
 
-![Gateway Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-yml.png)
-
-Para o projeto ser um servidor de proxy, apenas a classe **GatewayServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `@SpringBootApplication` e precisa ser declarada a anotação `@EnableZuulProxy` para que as funcionalidades padrões do servidor de proxy fiquem ativas, da mesma forma declaramos a anotação `@EnableEurekaClient` para que as funcionalidades padrões para registro no servidor de descoberta também fiquem ativas. Por fim, declaramos a anotação `@RefreshScope` para que o servidor de proxy localize e utilize as suas configurações no servidor de configurações.
+### GatewayServerApplication
 
 ![Gateway Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-application.png)
 
-Existem vários filtros Zuul disponíveis e também podemos criar nosso próprio personalizado:
+Para o projeto ser um servidor de proxy, apenas a classe **GatewayServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `@SpringBootApplication` e precisa ser declarada a anotação `@EnableZuulProxy` para que as funcionalidades padrões do servidor de proxy fiquem ativas, da mesma forma declaramos a anotação `@EnableEurekaClient` para que as funcionalidades padrões para registro no servidor de descoberta também fiquem ativas. Por fim, declaramos a anotação `@RefreshScope` para que o servidor de proxy localize e utilize as suas configurações no servidor de configurações.
+
+### SimpleFilter
 
 ![Gateway Server Prefilter](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-prefilter-zuul.png)
+
+Existem vários filtros Zuul disponíveis e também podemos criar nosso próprio personalizado:
 
 Este filtro simples estende da classe abstrata `ZuulFilter` e apenas adiciona o cabeçalho chamado `"Authorization"` à solicitação, para que o token obtido no servidor de autorização e enviado no contexto da requisição, seja repassado ao micro serviço que foi solicitado, onde será usado no processo de validação de acesso ao recurso. Além disso, faz o log das informações no console da IDE - mas, é claro, os filtros podem ficar tão complexos quanto se precisar aumentar nossas solicitações aqui.
