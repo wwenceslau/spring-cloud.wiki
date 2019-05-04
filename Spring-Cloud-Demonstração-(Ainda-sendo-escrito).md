@@ -45,6 +45,8 @@ Aqui definimos que:
 
 * **bootstrap.yml:** Esse arquivo deve ser criado, pois não vem por padrão do spring starter e é usado para realizar algumas configurações de inicialização do nosso parent, como o nome da aplicação no ecossistema do Spring Cloud e a conexão com um Servidor de Configuração. Todos os projetos que por definição forem utilizar os recursos do servidor de configurações na nuvem, devem ter esse arquivo definido.
 
+### ConfigServerApplication
+
 ![Config Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application.png)
 
 Para o projeto ser um servidor de configurações, apenas a classe **ConfigServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada apenas a anotação `**@EnableConfigserver**` para que as funcionalidades padrões para servidor de configurações fiquem ativas. 
