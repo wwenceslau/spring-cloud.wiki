@@ -4,9 +4,9 @@ O Spring Cloud Config fornece suporte do lado do servidor e do lado do cliente p
 **by Pivotal Software**
 
 
-No nosso exemplo estamos utilizando o **Spring Starter Project** para compor o projeto de construção do servidor de configurações na nuvem. Após informar todas as características do projeto como `nome, grupo, versão da aplicação, versão do java, etc.`, selecionamos apenas o **`Actuator`** e **`Config Server`**, como as dependências necessárias.
 
-![Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-dependencies.png)
+![Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-dependencies.png)No nosso exemplo, estamos utilizando o **Spring Starter Project** para compor o projeto de construção do servidor de configurações na nuvem. Após informar todas as características do projeto como `nome`, `grupo`, `versão da aplicação`, `versão do java`, `etc.`, selecionamos apenas o **`Actuator`** e **`Config Server`**, como as dependências necessárias.
+
 
 Finalizando o processo de criação, temos a estrutura do projeto criada pelo Spring Starter.
  
@@ -18,44 +18,44 @@ Abordaremos apenas configurações específicas do projeto. Para maiores informa
 
 ![Config Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-pom.png)
 
-Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que se atenha apenas com a implementação do produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa ou em casos mais simples usando o `application.yml`.
+Por ser um projeto spring-boot existe uma série de configurações que são previamente feitas, fazendo com que se atenha apenas com a implementação do produto. Todas as configurações impostas pelo Spring Boot podem ser sobrepostas estendendo a classe que a implementa, ou sobrepostas em casos mais simples usando o `application.yml`.
 
 Na declaração de dependências, temos:
-* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
-* **spring-cloud-config-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de Configuração sem muito esforço adicional, apenas algumas configurações no `application.yml`.
-* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
+* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor ,por exemplo.
+* **spring-cloud-config-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de Configuração sem muito esforço adicional, com apenas algumas configurações no `application.yml`.
+* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga, entre outros.
 
-Os próximos artefatos importantes para o projeto são, o arquivo `application.yml` e o `bootstrap.yml`.
+Os próximos artefatos importantes para o projeto são o arquivo `application.yml` e o `bootstrap.yml`.
 
 ![Application yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application-yml.png)
 
-* **application.yml:** Por padrão o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo são declaradas as configurações que serão substituídas no starter do Spring boot e serão usadas no projeto.
+* **application.yml:** Por padrão, o arquivo originalmente criado pelo spring starter vem com o nome application.properties, que renomeamos para application.yml. Neste arquivo, são declaradas as configurações que serão substituídas no starter do Spring boot e serão usadas no projeto.
 Como estamos criando o servidor de configurações no ambiente, este é o único projeto que terá este arquivo definido na sua pasta de recursos (src/main/resources).
 
 Aqui definimos que:
 1. O servidor irá rodar na `porta 8760`;
-2. O caminho onde serão armazenados e disponibilizados os arquivos de configurações centralizados. O `file:///+path`, informa o local de armazenamento dos arquivos de configurações.
-3. Definimos como os arquivos serão armazenados. O `native`, informa que será usada uma pasta local no ambiente do próprio servidor. Existem outras possibilidades de armazenamento, como um repositório GIT. Para mais detalhes consulte a documentação oficial [aqui.](https://cloud.spring.io/spring-cloud-static/Greenwich.RELEASE/single/spring-cloud.html#_environment_repository) 
+3. Definimos como os arquivos serão armazenados. O `native`, informa que será usada uma pasta local no ambiente;
+2. O caminho onde serão armazenados e disponibilizados os arquivos de configurações centralizados. O `file:///+path`, informa o local de armazenamento dos arquivos de configurações do próprio servidor. Existem outras possibilidades de armazenamento, como um repositório GIT. Para mais detalhes, consulte a documentação oficial [aqui.](https://cloud.spring.io/spring-cloud-static/Greenwich.RELEASE/single/spring-cloud.html#_environment_repository) 
 
 ![Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-bootstrap-yml.png)
 
-* **bootstrap.yml:** Esse arquivo deve ser criado, pois não vem por padrão do spring starter e é usado para realizar algumas configurações de inicialização do nosso parent, como o nome da aplicação no ecossistema do Spring Cloud e a conexão com um Servidor de Configuração. Todos os projetos que por definição forem utilizar os recursos do servidor de configurações na nuvem, devem ter esse arquivo definido.
+* **bootstrap.yml:** Este arquivo deverá ser criado, pois não vem por padrão do spring starter e é usado para realizar algumas configurações de inicialização do nosso parent, como o nome da aplicação no ecossistema do Spring Cloud e a conexão com um Servidor de Configuração. Todos os projetos que por definição forem utilizar os recursos do servidor de configurações na nuvem, deverão ter este arquivo definido.
 
 ### ConfigServerApplication
 
 ![Config Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-application.png)
 
-Para o projeto ser um servidor de configurações, apenas a classe **ConfigServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada apenas a anotação `**@EnableConfigserver**` para que as funcionalidades padrões para servidor de configurações fiquem ativas. 
+Para o projeto ser um servidor de configurações, apenas a classe **ConfigServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe, já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada apenas a anotação `**@EnableConfigserver**` para que as funcionalidades padrões para servidor de configurações fiquem ativas. 
 
 ![default](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-default.png)
 
-Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhost:8760/config-server/default** e verificar se o serviço está ativo e suas configurações. Aqui temos o `nome` do micro serviço, a `versão`, o `caminho` onde os arquivos de configurações ficam disponíveis na rede ou na nuvem, etc..
+Ao executar o microsserviço na nuvem, pode ser acessada a url **http://localhost:8760/config-server/default** e verificar se o serviço está ativo e suas configurações. Aqui temos o `nome` do microsserviço, a `versão`, o `caminho` onde os arquivos de configurações ficam disponíveis na rede ou na nuvem, etc..
 
 
 
 # Spring Cloud Discovery
 
-O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura baseada em micros serviço. Tentar configurar manualmente cada cliente ou alguma forma de convenção pode ser difícil de fazer e pode ser frágil. Eureka é o Netflix Service Discovery Server. O servidor pode ser configurado e implementado para estar altamente disponível, com cada servidor replicando o estado sobre os serviços registrados para os outros.
+O Spring Cloud Discovery é um dos princípios fundamentais de uma arquitetura baseada em microsserviço. Tentar configurar manualmente cada cliente ou alguma forma de convenção pode ser difícil de fazer e pode ser frágil. Eureka é o Netflix Service Discovery Server. O servidor pode ser configurado e implementado para estar altamente disponível, com cada servidor replicando o estado sobre os serviços registrados para os outros.
 **by Pivotal Software**
 
 Para compor o projeto de construção do servidor de descoberta na nuvem, informamos todas as características do projeto como `nome, grupo, versão da aplicação, versão do java, etc.`, selecionamos apenas o **`Actuator`** e **`Config Client`** e o **`Eureka Server`**, como as dependências necessárias.
@@ -71,16 +71,16 @@ O arquivo **POM** do servidor de descoberta possui as informações básicas, be
 ![Discovery Server Pom](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-pom.png)
 
 Na declaração de dependências, temos:
-* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
+* **spring-boot-starter-actuator:** Se trata de um subprojeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o _/health_ e /Infor por exemplo.
 * **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo `bootstrap.yml` qual o host do Config Server.
-* **spring-cloud-starter-netflix-eureka-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de descoberta sem muito esforço adicional, apenas algumas configurações no `discovery-server.yml`.
-* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
+* **spring-cloud-starter-netflix-eureka-server:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de descoberta sem muito esforço adicional, com apenas algumas configurações no `discovery-server.yml`.
+* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga, entre outros.
 
-Os próximos artefatos importantes para o projeto são, o arquivo `discovery-server.yml` e o `bootstrap.yml`.
+Os próximos artefatos importantes para o projeto são o arquivo `discovery-server.yml` e o `bootstrap.yml`.
 
 ![Discovery Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-bootstrap-yml.png)
 
-* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do microsserviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar este aquivo.
 
 ![Discovery Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-yml.png)
 
@@ -88,20 +88,20 @@ Os próximos artefatos importantes para o projeto são, o arquivo `discovery-ser
 
 Aqui definimos que:
 1. O servidor irá rodar na `porta 8761`;
-2. Host onde o será iniciado o servidor do Eureka.
-3. Definimos que mesmo sendo um servidor de descoberta, ele deve se auto registrar.
-4. Os clientes do Eureka obtêm as informações de registro do servidor e as armazenam no local. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como essa aplicação é o próprio Servidor do Eureka, desabilitamos esta busca.
-5. Como o servidor de descoberta se auto registrará, informamos a localização do servidor Eureka.
+2. Host onde o será iniciado o servidor do Eureka;
+3. Definimos que mesmo sendo um servidor de descoberta, ele deve se autorregistrar;
+4. Os clientes do Eureka obtêm as informações de registro do servidor e as armazenam no local. Depois disso, os clientes usam esta informação para encontrar outros serviços. Como esta aplicação é o próprio Servidor do Eureka, desabilitamos esta busca;
+5. Como o servidor de descoberta se autorregistrará, informamos a localização do servidor Eureka.
 
 ### DiscoveryServerApplication
 
 ![Discovery Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/discovery-server-application-new.png)
 
-Para o projeto ser um servidor de descoberta, apenas a classe **DiscoveryServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada a anotação `**@EnableEurekaServer**` para que as funcionalidades padrões para servidor de descoberta fiquem ativas. Declaramos também a anotação `**@RefreshScope**` para que o servidor de descoberta localize e utilize as suas configurações no servidor de configurações.
+Para o projeto ser um servidor de descoberta, apenas a classe **DiscoveryServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe, já vem por padrão a anotação `**@SpringBootApplication**` e precisa ser declarada a anotação `**@EnableEurekaServer**` para que as funcionalidades padrões para servidor de descoberta fiquem ativas. Declaramos também a anotação `**@RefreshScope**` para que o servidor de descoberta localize e utilize as suas configurações no servidor de configurações.
 
 ![Eureka Server](https://github.com/wwenceslau/spring-cloud/blob/master/docs/EurekaDashBoard.png)
 
-Ao executar o micro serviço na nuvem, pode ser acessada a url **http://localhost:8761** e verificar se o serviço está ativo e auto registrado. O dashboard do servidor de descoberta será aberto no navegador.
+Ao executar o microsserviço na nuvem, pode ser acessada a url **http://localhost:8761** e verificar se o serviço está ativo e autorregistrado. O dashboard do servidor de descoberta será aberto no navegador.
 
 
 
@@ -124,11 +124,11 @@ O arquivo POM do servidor de segurança possui as informações básicas, bem co
 
 Na declaração de dependências, temos:
 
-* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o `/health` e `/Infor` por exemplo.
+* **spring-boot-starter-actuator:** Se trata de um subprojeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o `/health` e `/Infor` por exemplo.
 * **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo `bootstrap.yml` qual o host do Config Server.
-* **spring-cloud-starter-eureka:** Se trata da dependência que o Spring fornece para que os micro serviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint apenas.
-* **spring-cloud-starter-oauth2:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de segurança (Autorização e Autenticação) sem muito esforço adicional, apenas algumas configurações no `auth-server.yml`.
-* **spring-boot-starter-data-jpa:** Se trata da dependência que o Spring fornece para trabalhar com nossa camada de persistência. Ela já fornece tudo que precisamos como por exemplo: `spring-data-jpa`, `spring-orm` e o `hibernate`.
+* **spring-cloud-starter-eureka:** Se trata da dependência que o Spring fornece para que os microsserviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint, apenas.
+* **spring-cloud-starter-oauth2:** Se trata da dependência principal que irá transformar o MicroService em um servidor de segurança (Autorização e Autenticação) sem muito esforço adicional, apenas com algumas configurações no `auth-server.yml`.
+* **spring-boot-starter-data-jpa:** Se trata da dependência que o Spring fornece para trabalhar com nossa camada de persistência. Ela já fornece tudo que precisamos, como por exemplo: `spring-data-jpa`, `spring-orm` e o `hibernate`.
 * **mysql-connector-java:** Se trata da dependência para o driver `JDBC do MySql` (Banco de Dados que vamos utilizar).
 * **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
 
@@ -136,7 +136,7 @@ Os próximos artefatos importantes para o projeto são, o arquivo `auth-server.y
 
 ![Auth Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-bootstrap-yml.png)
 
-* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do microsserviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
 
 ![Auth Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-yml.png)
 
@@ -145,29 +145,29 @@ Os próximos artefatos importantes para o projeto são, o arquivo `auth-server.y
 Aqui definimos que:
 
 1. O servidor irá rodar na porta 8762;
-2. Host e a porta onde está localizado o servidor do Eureka.
-3. Definimos que o servidor de segurança deve se registrar no servidor de descoberta.
-4. Os clientes Eureka buscam as informações do registro do servidor e armazenam-no localmente. Depois disso, os clientes usam essa informação para encontrar outros serviços. O servidor de segurança é um cliente Eureka mas comumente não tem interação com outros serviços na nuvem, desativamos essa propriedade fetchRegistry.
-5. Informamos o caminho completo para localização do servidor Eureka no DefaultZone.
-6. Informamos as configurações de segurança para o servidor:
-* **access-token-validity-seconds:** Tempo, em segundos, de validade do token de acesso.
-* **authorized-grant-types:** Qual o tipo do pedido de concessão de acesso. Se o Client vai solicitar um token utilizando usuário e senha.
-* **client-id:** Identificador único que será usado pelo Client para solicitar concessão de acesso.
-* **client-secret:** Uma senha usada em conjunto com o client-id como autenticação básica do client que está tentando obter um token de acesso.
-* **resource-ids:** Identificador dos recursos disponíveis, se especificado aqui também deve ser especificado no servidor de recursos.
-* **scope:** Os escopos que o Client terá acesso.
+2. Host e a porta onde está localizado o servidor do Eureka;
+3. Definimos que o servidor de segurança deve se registrar no servidor de descoberta;
+4. Os clientes Eureka buscam as informações de registros do servidor e as armazenam localmente. Depois disso, os clientes usam essa informação para encontrar outros serviços. O servidor de segurança é um cliente Eureka, mas como não tem interação com outros serviços na nuvem, desativamos essa propriedade fetchRegistry;
+5. Informamos o caminho completo para localização do servidor Eureka no DefaultZone;
+6. Informamos as configurações de segurança para o servidor;
+* **access-token-validity-seconds:** Tempo, em segundos, de validade do token de acesso;
+* **authorized-grant-types:** Qual o tipo do pedido de concessão de acesso. Se o cliente vai solicitar um token utilizando usuário e senha;
+* **client-id:** Identificador único que será usado pelo cliente para solicitar concessão de acesso;
+* **client-secret:** Uma senha usada em conjunto com o client-id como autenticação básica do cliente que está tentando obter um token de acesso;
+* **resource-ids:** Identificador dos recursos disponíveis. Se especificado aqui, também deve ser especificado no servidor de recursos;
+* **scope:** Os escopos que o cliente terá acesso;
 7. Configurações para acesso ao banco de dados:
 * **spring.datasource.data:** Um arquivo .sql que será executado na inicialização da aplicação, ele será executado após a propriedade schema.
 * **spring.datasource.driver-class-name:** Classe do driver JDBC.
 * **spring.datasource.password:** Senha de acesso ao banco de dados.
 * **spring.datasource.platform:** Plataforma de persistência.
-* **spring.datasource.schema:** Arquivo com a estrutura do banco de dados. Como as classes que mapeiam os dados de segurança então nas bibliotecas do Spring, elas não são criadas automaticamente pelo JPA.
+* **spring.datasource.schema:** Arquivo com a estrutura do banco de dados. Como as classes que mapeiam os dados de segurança estão nas bibliotecas do Spring, elas não são criadas automaticamente pelo JPA.
 * **spring.datasource.url:** Url de acesso ao banco de dados.
 * **spring.datasource.username:** Usuário de acesso ao banco de dados.
 * **spring.datasource.jpa.database-platform:** Classe que possui a implementação que possibilita a geração SQL para a plataforma de persistência especificada, para que todo o SQL gerado pelo JPA seja compatível com o banco de dados escolhido.
 * **spring.datasource.jpa.generate-ddl:** Informar se durante a inicialização será necessário gerar as estruturas do banco de dados com base nas anotações JPA.
 * **spring.datasource.jpa.hibernate.ddl-auto:** Caso a propriedade generate-ddl esteja marcada como true, aqui deverá ser informada qual a política de geração do schema do banco de dados.
-* **spring.datasource.jpa.hibernate.show-sql:** Se habilitada, será gerado um log com o sql gerado pelo JPA. Use somente em Homologação.
+* **spring.datasource.jpa.hibernate.show-sql:** Se habilitada, será gerado um log com o sql gerado pelo JPA. Use somente em homologação.
 
 ### AuthServerApplication
 
@@ -183,13 +183,13 @@ Para o projeto ser um servidor de segurança (Autorização e autenticação), a
 
 ![Auth Server Authorization Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-authorization-server-class.png)
 
-Na classe **AuthorizationServerConfiguration.java** vimos a anotação `@Configuration` que informa ao Spring boot que essa classe é uma classe de configuração e que deverá ser instanciada na inicialização da aplicação. Precisa ser declarada também a anotação` @EnableAuthorizationServer` para que as funcionalidades padrões do servidor de autorização **OAuth2 **fiquem ativas, disponibilizando um `AuthorizationEndpoint` e um `TokenEndpoint`.
+Na classe **AuthorizationServerConfiguration.java** vimos a anotação `@Configuration` que informa ao Spring boot que essa classe é de configuração e que deverá ser instanciada na inicialização da aplicação. Precisa ser declarada também a anotação` @EnableAuthorizationServer` para que as funcionalidades padrões do servidor de autorização **OAuth2 **fiquem ativas, disponibilizando um `AuthorizationEndpoint` e um `TokenEndpoint`.
 
 ### ResourceServerConfiguration
 
 ![Auth Server Resource Class](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-resource-server-class.png)
 
-Na classe **ResourceServerConfiguration.java** definimos a anotação `@EnableResourceServer` que habilita um `FilterSpring Security` que autentica as requisições com base no token OAuth2 disponibilizado ao cliente. Temos um método configure que restringe as requisições com base nos escopos disponíveis.
+Na classe **ResourceServerConfiguration.java** definimos a anotação `@EnableResourceServer` que habilita um `FilterSpring Security`, que autentica as requisições com base no token OAuth2 disponibilizado ao cliente. Temos um método configure que restringe as requisições com base nos escopos disponíveis.
 
 Para ter acesso a todos os fontes relacionados ao projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud)
 
