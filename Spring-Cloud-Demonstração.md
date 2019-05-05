@@ -1,7 +1,3 @@
-Projeto que demonstra como construir nas nuvens um conjunto de aplicações baseadas em arquitetura de micro serviços, utilizando o framework Spring! 
-
-![Arquitetura do Projeto](https://github.com/wwenceslau/spring-cloud/blob/master/docs/Spring%20Cloud.png)
-
 # Spring Cloud Config
 
 O Spring Cloud Config fornece suporte do lado do servidor e do lado do cliente para configuração externalizada em um sistema distribuído. Com o Config Server, você tem um local central para gerenciar propriedades externas para aplicativos em todos os ambientes.
