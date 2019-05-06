@@ -197,7 +197,7 @@ Para saber mais sobre Spring Cloud Security acessem o [link.](https://spring.io/
 
 ### Teste do servidor de segurança
 
-Utilizaremos o **Postman** como ferramenta de testes dos recursos dos micro serviços para o projeto.
+Utilizaremos o **Postman** como ferramenta de testes dos recursos dos microsserviços para o projeto.
 
 ![Auth Server Postman Teste 1](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste1.png)
 
@@ -209,16 +209,16 @@ Para a solicitação do token pelo cliente ao servidor, algumas regras devem ser
 
 Como resultado o OAuth2 envia uma resposta padrão no formato **JSON**:
 
-* **access_token:** O token de acesso que o cliente irá utilizar para solicitar acesso aos recursos protegidos dos micro serviços.
+* **access_token:** O token de acesso que o cliente irá utilizar para solicitar acesso aos recursos protegidos dos microsserviços.
 * **token_type:** O tipo de token que o cliente deverá enviar no cabeçalho das requisições para os recursos.
-* **refresh_token:** A cada interação entre cliente e o servidor de recurso esse token pode ser utilizado para renovar o token sendo utilizado atualmente. Isso evita que o token expire enquanto o usuário ainda está interagindo com o site.
+* **refresh_token:** A cada interação entre cliente e o servidor de recurso, esse token poderá ser utilizado para renovar o token sendo utilizado atualmente. Isso evita que o token expire enquanto o usuário ainda está interagindo com o site.
 * **expire_in:** O tempo de validade do token, em segundos.
 * **scope:** O escopo de permissão que o token terá para acessar os recursos.
 
 
 ![Auth Server Postman Teste 2](https://github.com/wwenceslau/spring-cloud/blob/master/docs/auth-server-posrtman-teste2.png)
 
-Com o token recebido, acessamos os recursos protegidos do micro serviço Order, para verificar se o mesmo estava em execução.
+Com o token recebido, acessamos os recursos protegidos do microsserviço Order para verificar se este estava em execução.
  
 
 
@@ -241,47 +241,47 @@ O arquivo **POM** do servidor de proxy possui as informações básicas, bem com
 
 Na declaração de dependências, temos:
 
-* **spring-boot-starter-actuator:** Se trata de um sub projeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o `/health` e `/Infor` por exemplo.
+* **spring-boot-starter-actuator:** Se trata de um subprojeto do Spring Boot. Ele adiciona vários serviços de qualidade de produção à sua aplicação com pouco esforço, como o `/health` e `/Infor`, por exemplo.
 * **spring-cloud-starter-config:** Se trata da dependência que o Spring fornece para que a conexão com esse servidor de configurações seja simples, somente configurando no arquivo `bootstrap.yml` qual o host do Config Server.
-* **spring-cloud-starter-netflix-eureka-client:** Se trata da dependência que o Spring fornece para que os micro serviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint apenas.
-* **spring-cloud-starter-netfix-zuul:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de proxy sem muito esforço adicional, apenas algumas configurações no `gateway-server.yml`.
-* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga entre diversos outros.
+* **spring-cloud-starter-netflix-eureka-client:** Se trata da dependência que o Spring fornece para que os microsserviços possam se registrar no servidor de descoberta e disponibilizar seus recursos de forma fácil através de um endpoint, apenas.
+* **spring-cloud-starter-netfix-zuul:** Se trata da dependência principal que irá transformar o MicroService em um Servidor de Proxy sem muito esforço adicional, apenas algumas configurações no `gateway-server.yml`.
+* **spring-boot-starter-test:** Por último, temos a dependência de testes do Spring. Ela torna nosso projeto apto para a implementação de testes unitários, de API, integração, carga, entre outros.
 
-Os próximos artefatos importantes para o projeto são, o arquivo `gateway-server.yml` e o `bootstrap.yml`.
+Os próximos artefatos importantes para o projeto são o arquivo `gateway-server.yml` e o `bootstrap.yml`.
 
 ![Gateway Server Bootstrap yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-bootstrap-yml.png)
 
-* **bootstrap.yml:** O arquivo que contém a configuração para o nome do micro serviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada, devem configurar esse aquivo.
+* **bootstrap.yml:** O arquivo que contém a configuração para o nome do microsserviço e a url para o local onde os arquivos de configurações estão disponibilizados pelo servidor de configurações. Todos os projetos que usam a configuração centralizada devem configurar esse aquivo.
 
 ![Gateway Server yml](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-yml.png)
 
-* **gateway-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usadas no projeto.
+* **gateway-server.yml:** O arquivo que serve para configurar os parâmetros necessários que serão substituídos no starter do Spring boot e serão usados no projeto.
 
 Aqui definimos que:
 
 1. O servidor irá rodar na porta 8763;
-2. Host e a porta onde está localizado o servidor do Eureka.
-3. Definimos que o servidor de proxy deve se registrar no servidor de descoberta.
-4. Os clientes Eureka buscam as informações do registro do servidor e armazenam-no localmente. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como o servidor de proxy é um cliente Eureka, ativamos essa propriedade `fetchRegistry`.
-5. Informamos o caminho completo para localização do servidor Eureka no `DefaultZone`.
-6. Os cabeçalhos sensíveis são eliminados dos pedidos `zuulproxy `para cima e para baixo e são definidos como `Cookie,Set-Cookie,Authorization` por padrão. Como os cabeçalhos sensíveis são configuráveis ​​apenas por rota e não globalmente, o Proxy Zuul retira os cabeçalhos Authorization, o que significa que temos que definir manualmente as rotas para definir sensitiveHeaders=Cookie,Set-Cookie em cada.
-7. Definimos o número máximo de conexões totais que o proxy pode manter aberto para os back-ends em `zuul.host.max-total-connections`.
-8. Definimos o número máximo de conexões que podem ser usadas por uma única rota em `zuul.host.max-per-route-connections`.
+2. Host e a porta onde está localizado o servidor do Eureka;
+3. Definimos que o servidor de proxy deve se registrar no servidor de descoberta;
+4. Os clientes Eureka buscam as informações do registro do servidor e os armazenam localmente. Depois disso, os clientes usam essa informação para encontrar outros serviços. Como o servidor de proxy é um cliente Eureka, ativamos essa propriedade `fetchRegistry`;
+5. Informamos o caminho completo para localização do servidor Eureka no `DefaultZone`;
+6. Os cabeçalhos sensíveis são eliminados dos pedidos `zuul proxy` para cima e para baixo e são definidos como `Cookie,Set-Cookie,Authorization`, por padrão. Como os cabeçalhos sensíveis são configuráveis ​​apenas por rota e não globalmente, o Proxy Zuul retira o cabeçalho Authorization, o que significa que temos que definir manualmente nas rotas, informando o parâmetro `sensitiveHeaders=Cookie,Set-Cookie`;
+7. Definimos o número máximo de conexões totais que o proxy pode manter aberto para os backends em `zuul.host.max-total-connections`;
+8. Definimos o número máximo de conexões que podem ser usadas por uma única rota em `zuul.host.max-per-route-connections`;
 9. Definimos o uso de Eureka com Ribbon em `ribbon.eureka.enabled=true`.
 
 ### GatewayServerApplication
 
 ![Gateway Server Application](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-application.png)
 
-Para o projeto ser um servidor de proxy, apenas a classe **GatewayServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe já vem por padrão a anotação `@SpringBootApplication` e precisa ser declarada a anotação `@EnableZuulProxy` para que as funcionalidades padrões do servidor de proxy fiquem ativas, da mesma forma declaramos a anotação `@EnableEurekaClient` para que as funcionalidades padrões para registro no servidor de descoberta também fiquem ativas. Por fim, declaramos a anotação `@RefreshScope` para que o servidor de proxy localize e utilize as suas configurações no servidor de configurações.
+Para o projeto ser um servidor de proxy, apenas a classe **GatewayServerApplication.java** é necessária e é criada automaticamente pelo `maven`. Nesta classe, já vem por padrão a anotação `@SpringBootApplication` e precisa ser declarada a anotação `@EnableZuulProxy` para que as funcionalidades padrões do servidor de proxy fiquem ativas. Da mesma forma, declaramos a anotação `@EnableEurekaClient` para que as funcionalidades padrões para registro no servidor de descoberta também fiquem ativas. Por fim, declaramos a anotação `@RefreshScope` para que o servidor de proxy localize e utilize as suas configurações no servidor de configurações.
 
 ### SimpleFilter
 
 ![Gateway Server Prefilter](https://github.com/wwenceslau/spring-cloud/blob/master/docs/gateway-server-prefilter-zuul.png)
 
-Existem vários filtros Zuul disponíveis e também podemos criar nosso próprio personalizado:
+Existem vários filtros Zuul disponíveis e também podemos personalizá-los:
 
-Este filtro simples estende da classe abstrata `ZuulFilter` e apenas adiciona o cabeçalho chamado `"Authorization"` à solicitação, para que o token obtido no servidor de autorização e enviado no contexto da requisição, seja repassado ao micro serviço que foi solicitado, onde será usado no processo de validação de acesso ao recurso. Além disso, faz o log das informações no console da IDE - mas, é claro, os filtros podem ficar tão complexos quanto se precisar aumentar nossas solicitações aqui.
+Este filtro simples estende da classe abstrata `ZuulFilter` e apenas adiciona o cabeçalho chamado `"Authorization"` à solicitação, para que o token obtido no servidor de autorização e enviado no contexto da requisição seja repassado ao microsserviço que foi solicitado, onde será usado no processo de validação de acesso ao recurso. Além disso, faz o log das informações no console da IDE - mas, é claro, os filtros podem ficar tão complexos quanto se precisar aumentar nossas solicitações aqui.
 
 
 Para ter acesso a todos os fontes relacionados ao projeto, acessem o repositório no [GitHub.](https://github.com/wwenceslau/spring-cloud)
