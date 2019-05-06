@@ -4,10 +4,9 @@ O Spring Cloud Config fornece suporte do lado do servidor e do lado do cliente p
 **by Pivotal Software**
 
 
-![Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-dependencies.png)
-
 No nosso exemplo, estamos utilizando o **Spring Starter Project** para compor o projeto de construção do servidor de configurações na nuvem. Após informar todas as características do projeto como `nome`, `grupo`, `versão da aplicação`, `versão do java`, `etc.`, selecionamos apenas o **`Actuator`** e **`Config Server`**, como as dependências necessárias.
 
+![Project Dependencies](https://github.com/wwenceslau/spring-cloud/blob/master/docs/config-server-project-dependencies.png)
 
 Finalizando o processo de criação, temos a estrutura do projeto criada pelo Spring Starter.
  
