@@ -2,13 +2,13 @@ Projeto que demonstra como construir, na nuvem, um conjunto de aplicações util
 
 ![Arquitetura do Projeto](https://github.com/wwenceslau/spring-cloud/blob/master/docs/Spring%20Cloud.png)
 
-Neste projeto estaremos demonstrando como construir nas nuvens as seguintes aplicações:
+Demonstramos como construir na nuvem as seguintes aplicações:
 1. Servidor de configurações;
 2. Servidor de Registro e Descoberta Eureka;
 3. Servidor de Autorização e Autenticação OAuth2;
 4. Servidor de Proxy Zuul.
 
-Veremos como fazer as configurações básicas para que essas aplicações trabalhem em conjunto trazendo resiliência, confiabilidade e coordenação aos seus microsserviços. 
+Veremos, ainda, como fazer as configurações básicas para que essas aplicações trabalhem em conjunto trazendo resiliência, confiabilidade e coordenação aos seus microsserviços. 
 
 [Ir para a página de demonstração](https://github.com/wwenceslau/spring-cloud/wiki/Spring-Cloud-Demonstra%C3%A7%C3%A3o)
 
